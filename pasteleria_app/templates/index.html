@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid p-0 mb-5 pb-5">
+    <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img class="w-100" src="{% static 'img/pastel.avif' %}" alt="Pastel principal" style="height: 600px; object-fit: cover;">
+                <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                    <div class="p-3" style="max-width: 900px;">
+                        <h4 class="text-white text-uppercase mb-md-3">Tradicional & Delicioso</h4>
+                        <h1 class="display-3 text-white mb-md-4">Endulzando tu vida desde 1999</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <h1 class="section-title position-relative text-center mb-5">Tradicional & Delicioso desde 1999</h1>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 py-5">
+                <h4 class="font-weight-bold mb-3">Sobre Nosotros</h4>
+                <h5 class="text-muted mb-3">BAD DECISIONS - Donde cada bocado es una experiencia única</h5>
+                <p>Somos una pastelería con más de 20 años de experiencia, dedicada a crear los mejores pasteles y postres utilizando ingredientes de la más alta calidad. Nuestro equipo de pasteleros expertos combina técnicas tradicionales con innovación para ofrecerte productos excepcionales.</p>
+            </div>
+            <div class="col-lg-4" style="min-height: 400px;">
+                <div class="position-relative h-100 rounded overflow-hidden">
+                    <img class="position-absolute w-100 h-100" src="{% static 'img/Rosa.webp' %}" style="object-fit: cover;" alt="Pastel rosa">
+                </div>
+            </div>
+            <div class="col-lg-4 py-5">
+                <h4 class="font-weight-bold mb-3">Nuestras Características</h4>
+                <p>En BAD DECISIONS nos enorgullecemos de ofrecer productos frescos, deliciosos y elaborados con pasión. Cada creación es única y especial.</p>
+                <h5 class="text-muted mb-3"><i class="fa fa-check text-secondary mr-3"></i>Ingredientes de primera calidad</h5>
+                <h5 class="text-muted mb-3"><i class="fa fa-check text-secondary mr-3"></i>Elaboración artesanal</h5>
+                <h5 class="text-muted mb-3"><i class="fa fa-check text-secondary mr-3"></i>Servicio personalizado</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

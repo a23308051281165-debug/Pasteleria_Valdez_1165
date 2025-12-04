@@ -1,0 +1,69 @@
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="section-title position-relative">Gestión de Productos</h1>
+            <a href="{% url 'admin_agregar_producto' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Agregar Producto
+            </a>
+        </div>
+        
+        <div class="card shadow">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Imagen</th>
+                                <th>Nombre</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Unidad</th>
+                                <th>Descripción</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for producto in productos %}
+                            <tr>
+                                <td>{{ producto.id_producto }}</td>
+                                <td>
+                                    {% if producto.foto %}
+                                    <img src="{{ producto.foto.url }}" alt="{{ producto.nombre }}" style="width: 50px; height: 50px; object-fit: cover;" class="rounded">
+                                    {% else %}
+                                    <img src="{% static 'img/product-1.jpg' %}" alt="Sin imagen" style="width: 50px; height: 50px; object-fit: cover;" class="rounded">
+                                    {% endif %}
+                                </td>
+                                <td>{{ producto.nombre }}</td>
+                                <td>${{ producto.precio }}</td>
+                                <td>{{ producto.stock }}</td>
+                                <td>{{ producto.get_unidad_medida_display }}</td>
+                                <td>{{ producto.descripcion|truncatewords:10 }}</td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'admin_editar_producto' producto.id_producto %}" class="btn btn-warning btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="{% url 'admin_eliminar_producto' producto.id_producto %}" class="btn btn-danger btn-sm">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="8" class="text-center">No hay productos registrados</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

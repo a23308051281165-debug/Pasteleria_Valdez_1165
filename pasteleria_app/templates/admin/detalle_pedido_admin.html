@@ -1,0 +1,141 @@
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container">
+        <h1 class="section-title position-relative mb-5">
+            <a href="{% url 'admin_pedidos' %}" class="btn btn-secondary btn-sm">
+                ← Volver a Pedidos
+            </a>
+            Detalle de Orden #{{ orden.id_orden }}
+        </h1>
+        
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Información del pedido -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Información del Pedido</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Cliente:</strong> {{ orden.id_usuario.nombre }} {{ orden.id_usuario.apellidos }}</p>
+                                <p><strong>Email:</strong> {{ orden.id_usuario.correo }}</p>
+                                <p><strong>Teléfono:</strong> {{ orden.id_usuario.numero_telefonico }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Fecha Pedido:</strong> {{ orden.fecha_pedido|date:"d/m/Y H:i" }}</p>
+                                <p><strong>Fecha Entrega:</strong> {{ orden.fecha_entrega }}</p>
+                                <p><strong>Estado:</strong> 
+                                    <span class="badge 
+                                        {% if orden.estado == 'pendiente' %}bg-warning
+                                        {% elif orden.estado == 'confirmado' %}bg-info
+                                        {% elif orden.estado == 'preparacion' %}bg-primary
+                                        {% elif orden.estado == 'listo' %}bg-success
+                                        {% elif orden.estado == 'entregado' %}bg-secondary
+                                        {% elif orden.estado == 'cancelado' %}bg-danger
+                                        {% endif %}">
+                                        {{ orden.get_estado_display }}
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <p><strong>Dirección de entrega:</strong> {{ orden.direccion }}</p>
+                                <p><strong>Forma de pago:</strong> {{ orden.get_forma_pago_display }}</p>
+                                <p><strong>Instrucciones especiales:</strong> {{ orden.instrucciones_especiales|default:"Ninguna" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Productos del pedido -->
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Productos del Pedido</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Cantidad</th>
+                                        <th>Precio Unitario</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for detalle in detalles %}
+                                    <tr>
+                                        <td>{{ detalle.producto.nombre }}</td>
+                                        <td>{{ detalle.cantidad }}</td>
+                                        <td>${{ detalle.producto.precio }}</td>
+                                        <td>${{ detalle.subtotal }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot>
+                                    <tr class="table-primary">
+                                        <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                                        <td><strong>${{ orden.total }}</strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel de acciones -->
+            <div class="col-lg-4">
+                <div class="card shadow">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Acciones</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" action="{% url 'cambiar_estado_pedido' orden.id_orden %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label">Cambiar Estado</label>
+                                <select name="estado" class="form-select">
+                                    {% for estado_key, estado_label in orden.ESTADO_CHOICES %}
+                                    <option value="{{ estado_key }}" {% if orden.estado == estado_key %}selected{% endif %}>
+                                        {{ estado_label }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Actualizar Estado</button>
+                        </form>
+                        
+                        <hr>
+                        
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-outline-secondary">
+                                <i class="fas fa-print"></i> Imprimir Factura
+                            </a>
+                            <a href="mailto:{{ orden.id_usuario.correo }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-envelope"></i> Enviar Email
+                            </a>
+                            {% if orden.estado != 'cancelado' %}
+                            <form method="post" action="{% url 'cancelar_pedido' orden.id_orden %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger w-100" 
+                                        onclick="return confirm('¿Cancelar orden #{{ orden.id_orden }}?')">
+                                    <i class="fas fa-times"></i> Cancelar Orden
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

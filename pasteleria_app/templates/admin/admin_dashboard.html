@@ -1,0 +1,334 @@
+[file name]: templates/admin_dashboard.html
+[file content begin]
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Administración Pastelería BAD DECISIONS{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="text-primary">Dashboard de Administración</h1>
+            <p class="lead">Bienvenido al panel de control de Pastelería BAD DECISIONS</p>
+        </div>
+    </div>
+
+    <!-- Tarjetas de estadísticas -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Órdenes</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_ordenes }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Total Clientes</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_clientes }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Total Productos</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_productos }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-birthday-cake fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Ventas Hoy</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">${{ ventas_hoy|floatformat:2 }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gráficos y tablas -->
+    <div class="row">
+[file name]: templates/admin_dashboard.html (sección simplificada)
+<div class="row">
+    <!-- Órdenes por estado -->
+    <div class="col-xl-6 col-lg-6 mb-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Órdenes por Estado</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Estado</th>
+                                <th>Cantidad</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for estado in estados_data %}
+                            <tr>
+                                <td>
+                                    <span class="badge 
+                                        {% if estado.key == 'pendiente' %}bg-warning
+                                        {% elif estado.key == 'confirmado' %}bg-info
+                                        {% elif estado.key == 'preparacion' %}bg-primary
+                                        {% elif estado.key == 'listo' %}bg-success
+                                        {% elif estado.key == 'entregado' %}bg-secondary
+                                        {% elif estado.key == 'cancelado' %}bg-danger
+                                        {% endif %}">
+                                        {{ estado.estado }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <h5>{{ estado.cantidad }}</h5>
+                                    <small class="text-muted">
+                                        {% if total_ordenes > 0 %}
+                                        {{ estado.cantidad|floatformat:0 }} de {{ total_ordenes }}
+                                        {% endif %}
+                                    </small>
+                                </td>
+                                <td>
+                                    <a href="{% url 'admin_pedidos' %}?estado={{ estado.key }}" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        Ver Todas
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Productos más vendidos -->
+    <div class="col-xl-6 col-lg-6 mb-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Productos Más Vendidos</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Vendidos</th>
+                                <th>Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for producto in productos_mas_vendidos %}
+                            <tr>
+                                <td>{{ producto.nombre }}</td>
+                                <td>
+                                    <span class="badge bg-primary">{{ producto.total_vendido|default:0 }}</span>
+                                </td>
+                                <td>
+                                    {% if producto.stock > 10 %}
+                                    <span class="badge bg-success">{{ producto.stock }}</span>
+                                    {% elif producto.stock > 0 %}
+                                    <span class="badge bg-warning">{{ producto.stock }}</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Agotado</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-center">No hay datos de ventas aún</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Productos más vendidos -->
+        <div class="col-xl-6 col-lg-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Productos Más Vendidos</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Vendidos</th>
+                                    <th>Stock</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for producto in productos_mas_vendidos %}
+                                <tr>
+                                    <td>{{ producto.nombre }}</td>
+                                    <td>
+                                        <span class="badge bg-primary">{{ producto.total_vendido|default:0 }}</span>
+                                    </td>
+                                    <td>
+                                        {% if producto.stock > 10 %}
+                                        <span class="badge bg-success">{{ producto.stock }}</span>
+                                        {% elif producto.stock > 0 %}
+                                        <span class="badge bg-warning">{{ producto.stock }}</span>
+                                        {% else %}
+                                        <span class="badge bg-danger">Agotado</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center">No hay datos de ventas aún</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Últimas órdenes -->
+    <div class="row">
+        <div class="col-xl-12 col-lg-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Últimas Órdenes</h6>
+                    <a href="{% url 'admin_pedidos' %}" class="btn btn-sm btn-primary">Ver Todas</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Fecha</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for orden in ultimas_ordenes %}
+                                <tr>
+                                    <td>#{{ orden.id_orden }}</td>
+                                    <td>{{ orden.id_usuario.nombre }} {{ orden.id_usuario.apellidos }}</td>
+                                    <td>{{ orden.fecha_pedido|date:"d/m/Y H:i" }}</td>
+                                    <td>${{ orden.total|floatformat:2 }}</td>
+                                    <td>
+                                        <span class="badge 
+                                            {% if orden.estado == 'pendiente' %}bg-warning
+                                            {% elif orden.estado == 'confirmado' %}bg-info
+                                            {% elif orden.estado == 'preparacion' %}bg-primary
+                                            {% elif orden.estado == 'listo' %}bg-success
+                                            {% elif orden.estado == 'entregado' %}bg-secondary
+                                            {% elif orden.estado == 'cancelado' %}bg-danger
+                                            {% endif %}">
+                                            {{ orden.get_estado_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'detalle_pedido' orden.id_orden %}" class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="#" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#modalOrden{{ orden.id_orden }}">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center">No hay órdenes recientes</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Acciones rápidas -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Acciones Rápidas</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'admin_pedidos' %}" class="btn btn-primary btn-block">
+                                <i class="fas fa-shopping-cart"></i> Gestionar Pedidos
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'admin_productos' %}" class="btn btn-success btn-block">
+                                <i class="fas fa-birthday-cake"></i> Gestionar Productos
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'admin_pasteleros' %}" class="btn btn-info btn-block">
+                                <i class="fas fa-user-chef"></i> Gestionar Pasteleros
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'admin_usuarios' %}" class="btn btn-warning btn-block">
+                                <i class="fas fa-users"></i> Gestionar Usuarios
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,143 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Orden #{{ orden.id_orden }} - Pastelería BAD DECISIONS{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12 mb-4">
+            <a href="{% url 'mis_pedidos' %}" class="btn btn-outline-secondary mb-3">
+                <i class="fas fa-arrow-left"></i> Volver a Mis Pedidos
+            </a>
+            <h1 class="text-primary">Orden #{{ orden.id_orden }}</h1>
+            <p class="text-muted">Realizada el {{ orden.fecha_pedido|date:"d/m/Y H:i" }}</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Información de la Orden -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Información de la Orden</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6>Estado:</h6>
+                        <span class="badge 
+                            {% if orden.estado == 'pendiente' %}bg-warning
+                            {% elif orden.estado == 'confirmado' %}bg-info
+                            {% elif orden.estado == 'preparacion' %}bg-primary
+                            {% elif orden.estado == 'listo' %}bg-success
+                            {% elif orden.estado == 'entregado' %}bg-secondary
+                            {% elif orden.estado == 'cancelado' %}bg-danger
+                            {% endif %} fs-6">
+                            {{ orden.get_estado_display }}
+                        </span>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Fecha de Entrega Programada:</h6>
+                        <p class="mb-0">{{ orden.fecha_entrega|date:"d/m/Y" }}</p>
+                    </div>
+
+                    {% if orden.fecha_entrega_real %}
+                    <div class="mb-3">
+                        <h6>Fecha de Entrega Real:</h6>
+                        <p class="mb-0">{{ orden.fecha_entrega_real|date:"d/m/Y H:i" }}</p>
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <h6>Forma de Pago:</h6>
+                        <p class="mb-0">{{ orden.get_forma_pago_display }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Dirección de Entrega:</h6>
+                        <p class="mb-0">{{ orden.direccion }}</p>
+                    </div>
+
+                    {% if orden.notas %}
+                    <div class="mb-3">
+                        <h6>Notas:</h6>
+                        <p class="mb-0">{{ orden.notas }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if orden.estado in 'pendiente,confirmado' %}
+            <div class="d-grid mt-3">
+                <a href="{% url 'cancelar_pedido' orden.id_orden %}" class="btn btn-danger"
+                   onclick="return confirm('¿Estás seguro de que deseas cancelar esta orden?')">
+                    <i class="fas fa-times"></i> Cancelar Orden
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Detalles de Productos -->
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Productos</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio Unitario</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for detalle in detalles %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ detalle.producto.nombre }}</strong><br>
+                                        <small class="text-muted">{{ detalle.producto.descripcion|truncatechars:50 }}</small>
+                                    </td>
+                                    <td>{{ detalle.cantidad }} {{ detalle.producto.unidad_medida }}</td>
+                                    <td>${{ detalle.precio_unitario|floatformat:2 }}</td>
+                                    <td>${{ detalle.subtotal|floatformat:2 }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                            <tfoot>
+                                <tr class="table-primary">
+                                    <td colspan="3" class="text-end"><h5 class="mb-0">Total:</h5></td>
+                                    <td><h5 class="mb-0">${{ orden.total|floatformat:2 }}</h5></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información del Cliente -->
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Información del Cliente</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Nombre:</strong> {{ orden.id_usuario.nombre }} {{ orden.id_usuario.apellidos }}</p>
+                            <p><strong>Email:</strong> {{ orden.id_usuario.correo }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Teléfono:</strong> {{ orden.id_usuario.numero_telefonico }}</p>
+                            <p><strong>Dirección:</strong> {{ orden.id_usuario.direccion }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container">
+        <h1 class="section-title position-relative mb-5">Panel de Administración</h1>
+        
+        <!-- Estadísticas -->
+        <div class="row mb-5">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Total Usuarios</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_usuarios }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-users fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Total Productos</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_productos }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-birthday-cake fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    Total Pedidos</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_pedidos }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                    Pasteleros Activos</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_pasteleros }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-user-chef fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Acciones Rápidas -->
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card bg-primary text-white shadow">
+                    <div class="card-body">
+                        <div class="text-center">
+                            <i class="fas fa-birthday-cake fa-3x mb-3"></i>
+                            <h5 class="card-title">Productos</h5>
+                            <p class="card-text">Gestionar productos del menú</p>
+                            <a href="{% url 'admin_productos' %}" class="btn btn-light">Administrar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card bg-success text-white shadow">
+                    <div class="card-body">
+                        <div class="text-center">
+                            <i class="fas fa-user-chef fa-3x mb-3"></i>
+                            <h5 class="card-title">Pasteleros</h5>
+                            <p class="card-text">Gestionar equipo de pasteleros</p>
+                            <a href="{% url 'admin_pasteleros' %}" class="btn btn-light">Administrar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card bg-info text-white shadow">
+                    <div class="card-body">
+                        <div class="text-center">
+                            <i class="fas fa-users fa-3x mb-3"></i>
+                            <h5 class="card-title">Usuarios</h5>
+                            <p class="card-text">Ver usuarios registrados</p>
+                            <a href="{% url 'admin_usuarios' %}" class="btn btn-light">Ver Lista</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+    <div class="card bg-warning text-white shadow">
+        <div class="card-body">
+            <div class="text-center">
+                <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                <h5 class="card-title">Pedidos</h5>
+                <p class="card-text">Ver todos los pedidos</p>
+                <!-- ⚠️ ESTE ES EL BOTÓN QUE DEBE FUNCIONAR -->
+                <a href="{% url 'admin_pedidos' %}" class="btn btn-light">Ver Pedidos</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.border-left-primary {
+    border-left: 4px solid #4e73df;
+}
+.border-left-success {
+    border-left: 4px solid #1cc88a;
+}
+.border-left-info {
+    border-left: 4px solid #36b9cc;
+}
+.border-left-warning {
+    border-left: 4px solid #f6c23e;
+}
+</style>
+{% endblock %}

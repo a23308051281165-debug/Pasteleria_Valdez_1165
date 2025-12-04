@@ -1,0 +1,329 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="jumbotron jumbotron-fluid page-header" style="margin-bottom: 90px; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), center center no-repeat; background-size: cover; min-height: 300px;">
+    <div class="container text-center py-5">
+        <h1 class="text-white display-3 mt-lg-5">Nuestros Productos</h1>
+    </div>
+</div>
+
+<div class="container-fluid py-3 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <ul class="nav nav-pills justify-content-center" id="categoryTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="todos-tab" data-bs-toggle="tab" data-bs-target="#todos" type="button" role="tab" aria-controls="todos" aria-selected="true">Todos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="vainilla-tab" data-bs-toggle="tab" data-bs-target="#vainilla" type="button" role="tab" aria-controls="vainilla" aria-selected="false">Vainilla</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="chocolate-tab" data-bs-toggle="tab" data-bs-target="#chocolate" type="button" role="tab" aria-controls="chocolate" aria-selected="false">Chocolate</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="fresa-tab" data-bs-toggle="tab" data-bs-target="#fresa" type="button" role="tab" aria-controls="fresa" aria-selected="false">Fresa</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tres-leches-tab" data-bs-toggle="tab" data-bs-target="#tres-leches" type="button" role="tab" aria-controls="tres-leches" aria-selected="false">Tres Leches</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="cupcakes-tab" data-bs-toggle="tab" data-bs-target="#cupcakes" type="button" role="tab" aria-controls="cupcakes" aria-selected="false">Cupcakes</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pays-tab" data-bs-toggle="tab" data-bs-target="#pays" type="button" role="tab" aria-controls="pays" aria-selected="false">Pays</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contenido de categorías -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="tab-content" id="categoryTabsContent">
+            <!-- Todos los productos -->
+            <div class="tab-pane fade show active" id="todos" role="tabpanel" aria-labelledby="todos-tab">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-6">
+                        <h1 class="section-title position-relative text-center mb-5">Todos Nuestros Productos</h1>
+                    </div>
+                </div>
+                <div class="row">
+                    {% for producto in productos %}
+                    <div class="col-lg-3 col-md-6 mb-4 pb-2">
+                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
+                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
+                                <h4 class="font-weight-bold text-white mb-0">${{ producto.precio }}</h4>
+                            </div>
+                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
+                                {% if producto.foto %}
+                                <img class="rounded-circle w-100 h-100" src="{{ producto.foto.url }}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                {% else %}
+                                <img class="rounded-circle w-100 h-100" src="{% static 'img/product-1.jpg' %}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                {% endif %}
+                            </div>
+                            <h5 class="font-weight-bold mb-4">{{ producto.nombre }}</h5>
+                            <a href="{% if user.is_authenticated %}{% url 'ordenar' %}{% else %}{% url 'login' %}?next={% url 'ordenar' %}{% endif %}" 
+                               class="btn btn-sm btn-secondary">
+                               {% if user.is_authenticated %}Ordenar{% else %}Iniciar Sesión para Ordenar{% endif %}
+                            </a>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <div class="alert alert-info">
+                            <p>No hay productos disponibles en este momento.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Vainilla -->
+            <div class="tab-pane fade" id="vainilla" role="tabpanel" aria-labelledby="vainilla-tab">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-6">
+                        <h1 class="section-title position-relative text-center mb-5">Productos de Vainilla</h1>
+                    </div>
+                </div>
+                <div class="row">
+                    {% for producto in productos %}
+                        {% if "vainilla" in producto.nombre.lower or "vainilla" in producto.categoria.nombre.lower %}
+                        <div class="col-lg-3 col-md-6 mb-4 pb-2">
+                            <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
+                                <div class="bg-primary mt-n5 py-3" style="width: 80px;">
+                                    <h4 class="font-weight-bold text-white mb-0">${{ producto.precio }}</h4>
+                                </div>
+                                <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
+                                    {% if producto.foto %}
+                                    <img class="rounded-circle w-100 h-100" src="{{ producto.foto.url }}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% else %}
+                                    <img class="rounded-circle w-100 h-100" src="{% static 'img/product-1.jpg' %}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% endif %}
+                                </div>
+                                <h5 class="font-weight-bold mb-4">{{ producto.nombre }}</h5>
+                                <a href="{% if user.is_authenticated %}{% url 'ordenar' %}{% else %}{% url 'login' %}?next={% url 'ordenar' %}{% endif %}" 
+                                   class="btn btn-sm btn-secondary">
+                                   {% if user.is_authenticated %}Ordenar{% else %}Iniciar Sesión para Ordenar{% endif %}
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <div class="alert alert-info">
+                            <p>No hay productos de vainilla disponibles en este momento.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Chocolate -->
+            <div class="tab-pane fade" id="chocolate" role="tabpanel" aria-labelledby="chocolate-tab">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-6">
+                        <h1 class="section-title position-relative text-center mb-5">Productos de Chocolate</h1>
+                    </div>
+                </div>
+                <div class="row">
+                    {% for producto in productos %}
+                        {% if "chocolate" in producto.nombre.lower or "chocolate" in producto.categoria.nombre.lower %}
+                        <div class="col-lg-3 col-md-6 mb-4 pb-2">
+                            <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
+                                <div class="bg-primary mt-n5 py-3" style="width: 80px;">
+                                    <h4 class="font-weight-bold text-white mb-0">${{ producto.precio }}</h4>
+                                </div>
+                                <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
+                                    {% if producto.foto %}
+                                    <img class="rounded-circle w-100 h-100" src="{{ producto.foto.url }}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% else %}
+                                    <img class="rounded-circle w-100 h-100" src="{% static 'img/product-1.jpg' %}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% endif %}
+                                </div>
+                                <h5 class="font-weight-bold mb-4">{{ producto.nombre }}</h5>
+                                <a href="{% if user.is_authenticated %}{% url 'ordenar' %}{% else %}{% url 'login' %}?next={% url 'ordenar' %}{% endif %}" 
+                                   class="btn btn-sm btn-secondary">
+                                   {% if user.is_authenticated %}Ordenar{% else %}Iniciar Sesión para Ordenar{% endif %}
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <div class="alert alert-info">
+                            <p>No hay productos de chocolate disponibles en este momento.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Fresa -->
+            <div class="tab-pane fade" id="fresa" role="tabpanel" aria-labelledby="fresa-tab">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-6">
+                        <h1 class="section-title position-relative text-center mb-5">Productos de Fresa</h1>
+                    </div>
+                </div>
+                <div class="row">
+                    {% for producto in productos %}
+                        {% if "fresa" in producto.nombre.lower or "fresa" in producto.categoria.nombre.lower %}
+                        <div class="col-lg-3 col-md-6 mb-4 pb-2">
+                            <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
+                                <div class="bg-primary mt-n5 py-3" style="width: 80px;">
+                                    <h4 class="font-weight-bold text-white mb-0">${{ producto.precio }}</h4>
+                                </div>
+                                <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
+                                    {% if producto.foto %}
+                                    <img class="rounded-circle w-100 h-100" src="{{ producto.foto.url }}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% else %}
+                                    <img class="rounded-circle w-100 h-100" src="{% static 'img/product-1.jpg' %}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% endif %}
+                                </div>
+                                <h5 class="font-weight-bold mb-4">{{ producto.nombre }}</h5>
+                                <a href="{% if user.is_authenticated %}{% url 'ordenar' %}{% else %}{% url 'login' %}?next={% url 'ordenar' %}{% endif %}" 
+                                   class="btn btn-sm btn-secondary">
+                                   {% if user.is_authenticated %}Ordenar{% else %}Iniciar Sesión para Ordenar{% endif %}
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <div class="alert alert-info">
+                            <p>No hay productos de fresa disponibles en este momento.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Tres Leches -->
+            <div class="tab-pane fade" id="tres-leches" role="tabpanel" aria-labelledby="tres-leches-tab">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-6">
+                        <h1 class="section-title position-relative text-center mb-5">Productos de Tres Leches</h1>
+                    </div>
+                </div>
+                <div class="row">
+                    {% for producto in productos %}
+                        {% if "tres leches" in producto.nombre.lower or "tres leches" in producto.categoria.nombre.lower %}
+                        <div class="col-lg-3 col-md-6 mb-4 pb-2">
+                            <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
+                                <div class="bg-primary mt-n5 py-3" style="width: 80px;">
+                                    <h4 class="font-weight-bold text-white mb-0">${{ producto.precio }}</h4>
+                                </div>
+                                <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
+                                    {% if producto.foto %}
+                                    <img class="rounded-circle w-100 h-100" src="{{ producto.foto.url }}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% else %}
+                                    <img class="rounded-circle w-100 h-100" src="{% static 'img/product-1.jpg' %}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% endif %}
+                                </div>
+                                <h5 class="font-weight-bold mb-4">{{ producto.nombre }}</h5>
+                                <a href="{% if user.is_authenticated %}{% url 'ordenar' %}{% else %}{% url 'login' %}?next={% url 'ordenar' %}{% endif %}" 
+                                   class="btn btn-sm btn-secondary">
+                                   {% if user.is_authenticated %}Ordenar{% else %}Iniciar Sesión para Ordenar{% endif %}
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <div class="alert alert-info">
+                            <p>No hay productos de tres leches disponibles en este momento.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Cupcakes -->
+            <div class="tab-pane fade" id="cupcakes" role="tabpanel" aria-labelledby="cupcakes-tab">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-6">
+                        <h1 class="section-title position-relative text-center mb-5">Cupcakes</h1>
+                    </div>
+                </div>
+                <div class="row">
+                    {% for producto in productos %}
+                        {% if "cupcake" in producto.nombre.lower or "cupcake" in producto.categoria.nombre.lower %}
+                        <div class="col-lg-3 col-md-6 mb-4 pb-2">
+                            <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
+                                <div class="bg-primary mt-n5 py-3" style="width: 80px;">
+                                    <h4 class="font-weight-bold text-white mb-0">${{ producto.precio }}</h4>
+                                </div>
+                                <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
+                                    {% if producto.foto %}
+                                    <img class="rounded-circle w-100 h-100" src="{{ producto.foto.url }}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% else %}
+                                    <img class="rounded-circle w-100 h-100" src="{% static 'img/product-1.jpg' %}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% endif %}
+                                </div>
+                                <h5 class="font-weight-bold mb-4">{{ producto.nombre }}</h5>
+                                <a href="{% if user.is_authenticated %}{% url 'ordenar' %}{% else %}{% url 'login' %}?next={% url 'ordenar' %}{% endif %}" 
+                                   class="btn btn-sm btn-secondary">
+                                   {% if user.is_authenticated %}Ordenar{% else %}Iniciar Sesión para Ordenar{% endif %}
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <div class="alert alert-info">
+                            <p>No hay cupcakes disponibles en este momento.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Pays -->
+            <div class="tab-pane fade" id="pays" role="tabpanel" aria-labelledby="pays-tab">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-6">
+                        <h1 class="section-title position-relative text-center mb-5">Pays</h1>
+                    </div>
+                </div>
+                <div class="row">
+                    {% for producto in productos %}
+                        {% if "pay" in producto.nombre.lower or "pay" in producto.categoria.nombre.lower or "pie" in producto.nombre.lower or "pie" in producto.categoria.nombre.lower %}
+                        <div class="col-lg-3 col-md-6 mb-4 pb-2">
+                            <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
+                                <div class="bg-primary mt-n5 py-3" style="width: 80px;">
+                                    <h4 class="font-weight-bold text-white mb-0">${{ producto.precio }}</h4>
+                                </div>
+                                <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
+                                    {% if producto.foto %}
+                                    <img class="rounded-circle w-100 h-100" src="{{ producto.foto.url }}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% else %}
+                                    <img class="rounded-circle w-100 h-100" src="{% static 'img/product-1.jpg' %}" style="object-fit: cover;" alt="{{ producto.nombre }}">
+                                    {% endif %}
+                                </div>
+                                <h5 class="font-weight-bold mb-4">{{ producto.nombre }}</h5>
+                                <a href="{% if user.is_authenticated %}{% url 'ordenar' %}{% else %}{% url 'login' %}?next={% url 'ordenar' %}{% endif %}" 
+                                   class="btn btn-sm btn-secondary">
+                                   {% if user.is_authenticated %}Ordenar{% else %}Iniciar Sesión para Ordenar{% endif %}
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <div class="alert alert-info">
+                            <p>No hay pays disponibles en este momento.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

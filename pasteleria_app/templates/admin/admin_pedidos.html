@@ -1,0 +1,170 @@
+{% extends 'base2.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container">
+        <h1 class="section-title position-relative mb-5">Administración de Pedidos</h1>
+        
+        <!-- Estadísticas -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body text-center">
+                        <h5>Total Pedidos</h5>
+                        <h2>{{ total_pedidos }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-warning text-white">
+                    <div class="card-body text-center">
+                        <h5>Pendientes</h5>
+                        <h2>{{ pedidos_pendientes }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body text-center">
+                        <h5>Hoy</h5>
+                        <h2>{{ pedidos_hoy }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Filtrar por Estado</h5>
+                <div class="btn-group" role="group">
+                    <a href="?estado=todos" class="btn btn-outline-primary {% if estado_actual == 'todos' %}active{% endif %}">
+                        Todos
+                    </a>
+                    {% for estado_key, estado_label in estados %}
+                    <a href="?estado={{ estado_key }}" class="btn btn-outline-primary {% if estado_actual == estado_key %}active{% endif %}">
+                        {{ estado_label }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Pedidos -->
+        <div class="card">
+            <div class="card-body">
+                {% if ordenes %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Fecha</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for orden in ordenes %}
+                            <tr>
+                                <td>#{{ orden.id_orden }}</td>
+                                <td>
+                                    {{ orden.id_usuario.nombre }} {{ orden.id_usuario.apellidos }}<br>
+                                    <small>{{ orden.id_usuario.correo }}</small>
+                                </td>
+                                <td>{{ orden.fecha_pedido|date:"d/m/Y H:i" }}</td>
+                                <td>${{ orden.total }}</td>
+                                <td>
+                                    {% if orden.estado == 'pendiente' %}
+                                        <span class="badge bg-warning">Pendiente</span>
+                                    {% elif orden.estado == 'confirmado' %}
+                                        <span class="badge bg-info">Confirmado</span>
+                                    {% elif orden.estado == 'preparacion' %}
+                                        <span class="badge bg-primary">En preparación</span>
+                                    {% elif orden.estado == 'listo' %}
+                                        <span class="badge bg-success">Listo</span>
+                                    {% elif orden.estado == 'entregado' %}
+                                        <span class="badge bg-secondary">Entregado</span>
+                                    {% elif orden.estado == 'cancelado' %}
+                                        <span class="badge bg-danger">Cancelado</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'detalle_pedido' orden.id_orden %}" class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </a>
+                                    <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalEstado{{ orden.id_orden }}">
+                                        <i class="fas fa-edit"></i> Estado
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                    <h4>No hay pedidos</h4>
+                    <p class="text-muted">No se encontraron pedidos con los filtros aplicados.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modales para cambiar estado (si los necesitas) -->
+{% for orden in ordenes %}
+<div class="modal fade" id="modalEstado{{ orden.id_orden }}" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cambiar Estado - Orden #{{ orden.id_orden }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'cambiar_estado_pedido' orden.id_orden %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Nuevo Estado:</label>
+                        <select class="form-select" name="estado">
+                            {% for estado_key, estado_label in estados %}
+                            <option value="{{ estado_key }}" {% if orden.estado == estado_key %}selected{% endif %}>
+                                {{ estado_label }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<style>
+.card {
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+}
+.badge {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.65rem;
+}
+.table th {
+    font-weight: 600;
+}
+</style>
+{% endblock %}
