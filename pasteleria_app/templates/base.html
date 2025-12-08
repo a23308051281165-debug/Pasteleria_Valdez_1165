@@ -75,14 +75,27 @@
     </main>
 
     <!-- Footer -->
-    <div class="container-fluid footer bg-light py-5" style="margin-top: 90px;">
-        <div class="container text-center py-5">
-            <div class="row">
-                <div class="col-12 mb-4">
-                    <a href="{% url 'index' %}" class="navbar-brand m-0">
-                        <h1 class="m-0 mt-n2 display-4 text-primary"><span class="text-secondary">BAD</span>DECISIONS</h1>
-                    </a>
-                </div>
+<!-- Footer -->
+<div class="container-fluid footer bg-light py-5" style="margin-top: 90px;">
+    <div class="container text-center py-5">
+        <div class="row">
+            <div class="col-12 mb-4">
+                <a href="{% url 'index' %}" class="navbar-brand m-0">
+                    <!-- Logo circular con iniciales -->
+                    <div class="logo-circle mx-auto mb-3" 
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, #f8ad9d, #e6b89c); 
+                                border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 2rem; color: white; font-weight: bold;">BD</span>
+                    </div>
+                    <h1 class="m-0 display-6 text-dark" style="font-family: 'Brush Script MT', cursive;">
+                        Bad Decisions
+                        <small class="d-block text-secondary" style="font-family: Arial, sans-serif; font-size: 0.8rem;">
+                            Pastelería & Repostería
+                        </small>
+                    </h1>
+                </a>
+            </div>
+            <!-- Resto del footer igual -->
                 <div class="col-12 mb-4">
                     <a class="btn btn-outline-secondary btn-social mr-2" href="#"><i class="fab fa-twitter"></i></a>
                     <a class="btn btn-outline-secondary btn-social mr-2" href="#"><i class="fab fa-facebook-f"></i></a>
